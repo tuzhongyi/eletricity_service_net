@@ -262,7 +262,7 @@ chrome支持 5.0 及以上或microsoft edge
 
 1. 设备信息（对应摄像机名字，部署楼层）<br/>
 
-2. 行为（上线，离线，剧烈运动，滞留/徘徊，递交材料）<br/>
+2. 行为（上线，离线，剧烈运动，滞留/徘徊，现金识别）<br/>
 
 3. 时间（发生报警的时间）<br/>
 
@@ -478,7 +478,7 @@ chrome支持 5.0 及以上或microsoft edge
  <img src="img/Todayevent.jpg" ><br/>
 
 
-统计每笔业务递交材料的数量<br/>
+统计每笔业务现金识别的数量<br/>
 
  <img src="img/infile01.jpg" ><br/>
 

@@ -83,7 +83,7 @@ export class Language {
   static EventType(type: EventType) {
     switch (type) {
       case EventType.Business:
-        return '递交材料';
+        return '现金识别';
       case EventType.Online:
         return '上线';
       case EventType.Offline:

@@ -34,7 +34,12 @@
               "src/favicon.ico",
               "src/assets",
               "src/assets/config/config.json",
-              "src/web.config"
+              "src/web.config",
+              {
+                "glob": "**/*",
+                "input": "public",
+                "output": "/"
+              }
             ],
             "styles": [
               "./node_modules/@angular/material/prebuilt-themes/purple-green.css",

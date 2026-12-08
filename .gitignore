@@ -41,6 +41,7 @@ yarn-error.log
 testem.log
 /typings
 /private
+/public
 *copy.ts
 
 # System Files

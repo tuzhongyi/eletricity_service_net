@@ -11,18 +11,18 @@ import { ConfigRequestService } from 'src/app/network/request/config/config.serv
 export class StoreService {
   constructor(
     private service: BusinessHallRequestService,
-    config: ConfigRequestService
+    config: ConfigRequestService,
   ) {
     config.get().then((x) => {
-      this.passenger = x.passenger ?? true; // 默认开启客流统计
-      this.people = x.people ?? true; // 默认开启人流统计
+      this.passenger = x.passenger ?? false; // 默认开启客流统计
+      this.people = x.people ?? false; // 默认开启人流统计
       this.realtime = x.realtime ?? false; // 默认不开启实时统计
     });
   }
   private hall?: BusinessHall;
 
-  passenger = true;
-  people = true;
+  passenger = false;
+  people = false;
   realtime = false;
 
   async getBusinessHall(): Promise<BusinessHall> {
