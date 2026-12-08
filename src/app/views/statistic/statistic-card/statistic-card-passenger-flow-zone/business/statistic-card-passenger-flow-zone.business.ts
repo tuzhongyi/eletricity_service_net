@@ -10,7 +10,7 @@ export class StatisticCardPassengerFlowZoneBusiness {
   constructor(
     service: BusinessHallRequestService,
     private _config: ConfigRequestService,
-    private store: StoreService
+    private store: StoreService,
   ) {
     this.service = new StatisticCardPassengerFlowZoneService(service);
   }
@@ -19,7 +19,7 @@ export class StatisticCardPassengerFlowZoneBusiness {
   private converter = new StatisticCardPassengerFlowZoneConverter();
 
   async load() {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     let config = await this._config.statistic.get();
     let datas = await this.service.load(hall.Id, config.begin);
     let model = this.converter.convert(datas);

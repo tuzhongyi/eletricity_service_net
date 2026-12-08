@@ -2,8 +2,10 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
+import { Subscription } from 'rxjs';
 import { RoutePath } from 'src/app/app-routing.path';
 import { CookieKey } from 'src/app/enums/cookie-key.enum';
+import { BusinessHall } from 'src/app/models/business-hall.model';
 import { CurrentBusinessHallStatistic } from 'src/app/models/current-business-hall-statistic.model';
 import { StoreService } from 'src/app/tools/service/store.service';
 import { NavigationPath } from '../header/header-navigation/navigarion-path.enum';
@@ -28,7 +30,10 @@ export class IndexComponent implements OnInit, OnDestroy {
     private cookie: CookieService,
     private config: ConfigRequestService,
   ) {}
+  private subs = new Subscription();
+
   ngOnDestroy(): void {
+    this.subs.unsubscribe();
     this.store.stopInterval();
   }
   title: string = '';
@@ -39,7 +44,7 @@ export class IndexComponent implements OnInit, OnDestroy {
   head = {
     show: true,
   };
-  private version = '1.0.1.4';
+  private version = '1.0.1.5';
 
   ngOnInit() {
     this.config.version.then((version) => {
@@ -63,7 +68,13 @@ export class IndexComponent implements OnInit, OnDestroy {
         }
       }
     });
-    this.store.getBusinessHall().then((hall) => {
+    this.subs.add(
+      this.store.hall.change.subscribe((hall: BusinessHall) => {
+        this.title = hall.Name;
+        this.titleService.setTitle(hall.Name);
+      }),
+    );
+    this.store.hall.get().then((hall) => {
       this.title = hall.Name;
       this.titleService.setTitle(hall.Name);
 

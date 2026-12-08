@@ -28,9 +28,11 @@ export class PassengerStatisticManagerComponent implements OnInit {
   chart: ChartType = ChartType.bar;
   @Input()
   title: string = '客流统计';
+  @Input()
+  hourly: boolean = true;
   constructor(
     business: PassengerStatisticManagerBusiness,
-    private exports: PassengerStatisticManagerExportBusiness
+    private exports: PassengerStatisticManagerExportBusiness,
   ) {
     this.business = business;
     this.duration = DateTimeTool.allDay(this.date);
@@ -55,6 +57,9 @@ export class PassengerStatisticManagerComponent implements OnInit {
   }
 
   initTimeUnits() {
+    if (this.hourly) {
+      this.units.push({ value: TimeUnit.Minute, language: '时报表' });
+    }
     this.units.push({ value: TimeUnit.Hour, language: '日报表' });
     this.units.push({ value: TimeUnit.Week, language: '周报表' });
     this.units.push({ value: TimeUnit.Month, language: '月报表' });
@@ -71,6 +76,12 @@ export class PassengerStatisticManagerComponent implements OnInit {
 
   changeTimeUnit(event: Event) {
     switch (this.unit) {
+      case TimeUnit.Minute:
+        this.duration = DateTimeTool.allHour(this.date);
+        this.config.datetime.format = 'yyyy-MM-dd HH:00';
+        this.config.datetime.min = DateTimePickerView.day;
+        this.config.datetime.week = false;
+        break;
       case TimeUnit.Hour:
         this.duration = DateTimeTool.allDay(this.date);
         this.config.datetime.format = 'yyyy-MM-dd';
@@ -110,7 +121,7 @@ export class PassengerStatisticManagerComponent implements OnInit {
       this.datas,
       this.title,
       this.date,
-      this.unit
+      this.unit,
     );
   }
 }

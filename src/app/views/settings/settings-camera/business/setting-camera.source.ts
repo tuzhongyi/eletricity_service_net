@@ -68,7 +68,7 @@ export class SettingCameraSource {
 
   private async init() {
     this.camerausages = EnumTool.values(CameraUsage);
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     this.service.hall.floor.array(hall.Id).then((x) => {
       this.floors = x;
     });

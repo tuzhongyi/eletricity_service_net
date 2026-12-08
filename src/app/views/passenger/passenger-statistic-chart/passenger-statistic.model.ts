@@ -62,6 +62,7 @@ export class ChartConfig {
   ): EChartOptions {
     let x = this.getX(unit, date);
     return {
+      animation: false,
       color: ChartConfig.color,
       legend: legend,
       grid: {
@@ -73,6 +74,7 @@ export class ChartConfig {
       tooltip: {},
       xAxis: x,
       yAxis: {
+        show: unit !== TimeUnit.Minute,
         type: 'value',
         minInterval: 1,
         axisLabel: this.font,
@@ -83,6 +85,23 @@ export class ChartConfig {
   getX(unit: TimeUnit, date: Date): XAXisOption | undefined {
     let interval: Duration;
     switch (unit) {
+      case TimeUnit.Minute: {
+        let hour = date.getHours().toString().padStart(2, '0');
+        return {
+          mainType: 'xAxis',
+          type: 'category',
+          axisLabel: { ...this.font, interval: 9 },
+          axisTick: {
+            show: false,
+          },
+          data: [
+            ...Array.from(
+              { length: 60 },
+              (v, i) => `${hour}:${i.toString().padStart(2, '0')}`
+            ),
+          ],
+        };
+      }
       case TimeUnit.Hour:
         return {
           mainType: 'xAxis',

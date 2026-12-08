@@ -2,10 +2,7 @@ import { EventEmitter, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { IPoint } from 'src/app/components/charts/map-chart/map-chart.model';
 import { IBusiness } from 'src/app/interfaces/business.interface';
-import {
-  IConverter,
-  IPromiseConverter,
-} from 'src/app/interfaces/converter.interface';
+import { IConverter } from 'src/app/interfaces/converter.interface';
 import { Camera } from 'src/app/models/camera.model';
 import { Floor } from 'src/app/models/floor.model';
 import { GetCamerasParams } from 'src/app/network/request/business-hall/business-hall-request.params';
@@ -15,12 +12,13 @@ import { StoreService } from 'src/app/tools/service/store.service';
 import { CameraPositionSettingConverter } from './camera-position-setting.converter';
 
 @Injectable()
-export class CameraPositionSettingBusiness
-  implements IBusiness<Camera[], IPoint[]>
-{
+export class CameraPositionSettingBusiness implements IBusiness<
+  Camera[],
+  IPoint[]
+> {
   constructor(
     private store: StoreService,
-    private service: BusinessHallRequestService
+    private service: BusinessHallRequestService,
   ) {}
   Converter: IConverter<Camera[], IPoint[]> =
     new CameraPositionSettingConverter();
@@ -40,21 +38,21 @@ export class CameraPositionSettingBusiness
     return this.service.floor.update(floor);
   }
   async setCamera(camera: Camera) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     return this.service.camera.update(hall.Id, camera);
   }
   async getFloor(id: string) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     return this.service.floor.get(hall.Id, id);
   }
   async updatePlan(floorId: string, str: string) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     return this.service.floor.plan.post(hall.Id, floorId, str);
   }
 
   getPicture(id: string) {
     return firstValueFrom(
-      this.service.basic.http.get(Medium.data(id), { responseType: 'text' })
+      this.service.basic.http.get(Medium.data(id), { responseType: 'text' }),
     );
   }
 }

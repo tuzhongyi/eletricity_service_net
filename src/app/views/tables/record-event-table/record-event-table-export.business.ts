@@ -13,7 +13,10 @@ import { RecordEventTableItemModel } from './record-event-table.model';
 export class RecordEventTableExportBusiness extends ExportBasicBusiness<
   RecordEventTableItemModel[]
 > {
-  constructor(exports: ExportTool, private store: StoreService) {
+  constructor(
+    exports: ExportTool,
+    private store: StoreService,
+  ) {
     super(exports);
   }
 
@@ -23,16 +26,16 @@ export class RecordEventTableExportBusiness extends ExportBasicBusiness<
   async Export(
     type: ExportType,
     datas: RecordEventTableItemModel<any>[],
-    duration: Duration
+    duration: Duration,
   ) {
     if (!datas) {
       return;
     }
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     let title = `${hall.Name} ${formatDate(
       duration.begin,
       'yyyy年MM月dd日 HH时',
-      'en'
+      'en',
     )} 至 ${formatDate(duration.end, 'yyyy年MM月dd日 HH时', 'en')} 报警记录`;
     let headers = ['序号', '日期', '名称', '楼层', '区域', '报警类型'];
 

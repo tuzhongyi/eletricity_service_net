@@ -16,7 +16,10 @@ import { MqttConfig } from './mqtt.model';
 export class MqttRequestService {
   event = new EventEmitter<EventRecord>();
 
-  constructor(private http: HttpClient, private store: StoreService) {
+  constructor(
+    private http: HttpClient,
+    private store: StoreService,
+  ) {
     this.init();
   }
 
@@ -35,7 +38,7 @@ export class MqttRequestService {
             if (this._config) {
               resolve(this._config);
             }
-          }
+          },
         );
       });
     }
@@ -59,10 +62,10 @@ export class MqttRequestService {
       config.host,
       config.port,
       config.username,
-      config.password
+      config.password,
     );
     console.log(`mqtt connect to ${config.host}:${config.port}`);
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     if (config.trigger) {
       this.subscrib(client, hall, config.trigger.eventtypes);
     }
@@ -71,7 +74,7 @@ export class MqttRequestService {
   private subscrib(
     client: MqttClient,
     hall: BusinessHall,
-    types: EventType[] = []
+    types: EventType[] = [],
   ) {
     types.forEach((type) => {
       console.log(`mqtt subscribe BusinessHalls/${hall.Id}/Events/${type}`);
@@ -80,7 +83,7 @@ export class MqttRequestService {
         async (data: EventRecord) => {
           this.event.emit(data);
         },
-        EventRecord
+        EventRecord,
       );
     });
   }

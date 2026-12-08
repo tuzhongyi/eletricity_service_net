@@ -8,16 +8,16 @@ import { StoreService } from 'src/app/tools/service/store.service';
 import { PeopleStrangerListOptions } from './people-stranger-list.model';
 
 @Injectable()
-export class PeopleStrangerListBusiness
-  implements IBusiness<PagedList<Stranger>>
-{
+export class PeopleStrangerListBusiness implements IBusiness<
+  PagedList<Stranger>
+> {
   constructor(
     private service: BusinessHallRequestService,
-    private store: StoreService
+    private store: StoreService,
   ) {}
 
   async load(opts: PeopleStrangerListOptions) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     let datas = await this.getData(hall.Id, opts);
     return datas;
   }

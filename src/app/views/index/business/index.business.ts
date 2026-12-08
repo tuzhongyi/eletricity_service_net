@@ -6,7 +6,7 @@ import { StoreService } from 'src/app/tools/service/store.service';
 export class IndexBusiness {
   constructor(
     private store: StoreService,
-    private service: BusinessHallRequestService
+    private service: BusinessHallRequestService,
   ) {}
 
   async getHallList() {
@@ -16,7 +16,7 @@ export class IndexBusiness {
 
   async current(hallId?: string) {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     return this.service.statistic.current(hallId);

@@ -24,7 +24,7 @@ export class EmployeesTableBusiness implements IBusiness<
   ) {}
 
   async load(args?: EmployeeTableArgs): Promise<EmployeeModel[]> {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
 
     try {
       let data = await this.getData(hall.Id);

@@ -9,15 +9,15 @@ import { PeopleStrangerRecordListOptions } from './people-stranger-record-list.m
 export class PeopleStrangerRecordListBusiness {
   constructor(
     private service: BusinessHallRequestService,
-    private store: StoreService
+    private store: StoreService,
   ) {}
 
   async load(
     index: number,
     size: number,
-    opts: PeopleStrangerRecordListOptions
+    opts: PeopleStrangerRecordListOptions,
   ) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     let datas = await this.loadData(hall.Id, index, size, opts);
     return datas;
   }
@@ -26,7 +26,7 @@ export class PeopleStrangerRecordListBusiness {
     hallId: string,
     index: number,
     size: number,
-    opts: PeopleStrangerRecordListOptions
+    opts: PeopleStrangerRecordListOptions,
   ) {
     let params = new GetStrangerRecordsParams();
     params.PageIndex = index;

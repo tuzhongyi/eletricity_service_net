@@ -19,7 +19,7 @@
   },
   "reload": 240,
   "passenger": true,
-  "people": true,
+  "people": false,
   "realtime": false,
   "setting": true
 }

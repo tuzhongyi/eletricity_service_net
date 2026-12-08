@@ -8,11 +8,31 @@ export class DateTimeTool {
         return this.allMonth(date);
       case TimeUnit.Week:
         return this.allWeek(date, firstDay);
+      case TimeUnit.Minute:
+        return this.allHour(date);
       case TimeUnit.Hour:
       case TimeUnit.Day:
       default:
         return this.allDay(date);
     }
+  }
+
+  static allHour(date: Date): Duration {
+    let duration = {
+      begin: new Date(),
+      end: new Date(),
+    };
+    duration.begin = new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
+      date.getHours()
+    );
+    let next = new Date(duration.begin.getTime());
+    next.setHours(next.getHours() + 1);
+    next.setMilliseconds(-1);
+    duration.end = next;
+    return duration;
   }
 
   static allMonth(date: Date): Duration {

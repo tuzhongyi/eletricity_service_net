@@ -1,12 +1,10 @@
 import { formatDate } from '@angular/common';
 import { Injectable } from '@angular/core';
 import { ITimeDataGroup } from 'src/app/components/charts/chart.model';
-import { RecordEventTableExportConverter } from 'src/app/converters/exports/record-event-table-export.converter';
 import { TimeDataGroupExportConverter } from 'src/app/converters/exports/time-data-group-export.converter';
 import { ExportType } from 'src/app/enums/export-type.enum';
 import { TimeUnit } from 'src/app/enums/time-unit.enum';
 import { IExportConverter } from 'src/app/interfaces/converter.interface';
-import { Duration } from 'src/app/models/duration.model';
 import { ExportTool } from 'src/app/tools/export.tool';
 import { ExportBasicBusiness } from 'src/app/tools/service/export.business.a';
 import { StoreService } from 'src/app/tools/service/store.service';
@@ -15,7 +13,10 @@ import { StoreService } from 'src/app/tools/service/store.service';
 export class PassengerStatisticExportBusiness extends ExportBasicBusiness<
   ITimeDataGroup<number>[]
 > {
-  constructor(exports: ExportTool, private store: StoreService) {
+  constructor(
+    exports: ExportTool,
+    private store: StoreService,
+  ) {
     super(exports);
   }
 
@@ -27,13 +28,13 @@ export class PassengerStatisticExportBusiness extends ExportBasicBusiness<
     datas: ITimeDataGroup<number>[],
     name: string,
     date: Date,
-    unit: TimeUnit
+    unit: TimeUnit,
   ) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     let title = `${hall.Name} ${formatDate(
       date,
       'yyyy年MM月dd日',
-      'en'
+      'en',
     )} ${name}`;
     let headers = ['序号', '日期'];
     switch (unit) {
@@ -56,7 +57,7 @@ export class PassengerStatisticExportBusiness extends ExportBasicBusiness<
       headers,
       datas,
       this.exportConverter,
-      unit
+      unit,
     );
   }
 }

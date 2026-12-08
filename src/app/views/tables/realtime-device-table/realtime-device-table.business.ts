@@ -25,7 +25,7 @@ export class RealtimeDeviceListTableBusiness implements IBusiness<
   loading?: EventEmitter<void> | undefined;
   async load(hallId?: string): Promise<RealtimeDeviceModel<Camera>[]> {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     try {

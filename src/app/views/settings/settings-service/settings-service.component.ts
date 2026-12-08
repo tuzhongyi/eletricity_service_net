@@ -96,6 +96,8 @@ export class SettingsServiceComponent implements OnInit {
           return '是否同步中心ID?';
         case SettingServiceType.analysis_server:
           return '是否同步分析服务器?';
+        case SettingServiceType.business_hall:
+          return '是否同步中心ID?';
 
         default:
           return '';
@@ -107,6 +109,7 @@ export class SettingsServiceComponent implements OnInit {
           case SettingServiceType.sr_server:
           case SettingServiceType.passenger_server:
           case SettingServiceType.analysis_server:
+          case SettingServiceType.business_hall:
             this.confirm.yes.emit();
             break;
           case SettingServiceType.center_id:
@@ -189,6 +192,11 @@ export class SettingsServiceComponent implements OnInit {
     },
     passenger: () => {
       this.window.passenger.show = true;
+    },
+    hall: {
+      open: () => {
+        this.window.hall.show = true;
+      },
     },
     analysis: {
       open: () => {

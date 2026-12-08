@@ -6,12 +6,12 @@ import { StoreService } from 'src/app/tools/service/store.service';
 export class SettingsServiceHallBusiness {
   constructor(
     private service: BusinessHallRequestService,
-    private store: StoreService
+    private store: StoreService,
   ) {}
 
   async sync(hallId?: string) {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     return this.service.syncCenterID(hallId);

@@ -11,21 +11,22 @@ import { RealtimeStatisticConverter } from './realtime-statistic.converter';
 import { RealtimeStatisticModel } from './realtime-statistic.model';
 
 @Injectable()
-export class RealtimeStatisticBusiness
-  implements IBusiness<CurrentBusinessHallStatistic, RealtimeStatisticModel>
-{
+export class RealtimeStatisticBusiness implements IBusiness<
+  CurrentBusinessHallStatistic,
+  RealtimeStatisticModel
+> {
   constructor(
     private store: StoreService,
     private service: BusinessHallRequestService,
     private passenger: RealtimeStatisticPassengerBusiness,
-    private _config: ConfigRequestService
+    private _config: ConfigRequestService,
   ) {}
   Converter: IConverter<CurrentBusinessHallStatistic, RealtimeStatisticModel> =
     new RealtimeStatisticConverter();
   loading?: EventEmitter<void> | undefined;
   async load(hallId?: string): Promise<RealtimeStatisticModel> {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     let data = await this.getData(hallId);

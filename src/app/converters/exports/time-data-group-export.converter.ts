@@ -24,7 +24,7 @@ export class TimeDataGroupExportConverter
       value.push(formatDate(source[0].datas[i].time, 'yyyy年MM月dd日', 'en'));
       if (unit === TimeUnit.Week) {
         value.push(Language.Week(source[0].datas[i].time.getDay()));
-      } else if (unit === TimeUnit.Hour) {
+      } else if (unit === TimeUnit.Hour || unit === TimeUnit.Minute) {
         value.push(formatDate(source[0].datas[i].time, 'HH:mm', 'en'));
       } else {
       }

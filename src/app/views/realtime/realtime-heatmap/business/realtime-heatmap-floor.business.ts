@@ -1,9 +1,6 @@
 import { EventEmitter, Injectable } from '@angular/core';
 import { IBusiness } from 'src/app/interfaces/business.interface';
-import {
-  IConverter,
-  IPromiseConverter,
-} from 'src/app/interfaces/converter.interface';
+import { IPromiseConverter } from 'src/app/interfaces/converter.interface';
 import { Floor } from 'src/app/models/floor.model';
 import { BusinessHallRequestService } from 'src/app/network/request/business-hall/business-hall-request.service';
 import { Medium } from 'src/app/network/request/medium/medium';
@@ -13,14 +10,15 @@ import { RealtimeHeatmapModel } from '../realtime-heatmap.model';
 import { RealtimeHeatmapCameraBusniess } from './realtime-heatmap-camera.business';
 
 @Injectable()
-export class RealtimeHeatmapFloorBusniess
-  implements IBusiness<Floor[], RealtimeHeatmapModel[]>
-{
+export class RealtimeHeatmapFloorBusniess implements IBusiness<
+  Floor[],
+  RealtimeHeatmapModel[]
+> {
   constructor(
     private store: StoreService,
     private service: BusinessHallRequestService,
     private camera: RealtimeHeatmapCameraBusniess,
-    private medium: Medium
+    private medium: Medium,
   ) {}
 
   Converter: IPromiseConverter<Floor[], RealtimeHeatmapModel[]> =
@@ -28,7 +26,7 @@ export class RealtimeHeatmapFloorBusniess
   loading?: EventEmitter<void> | undefined;
   async load(hallId?: string): Promise<RealtimeHeatmapModel[]> {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     let data = await this.getData(hallId);

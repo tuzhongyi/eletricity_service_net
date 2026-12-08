@@ -1,6 +1,6 @@
 <div class="settings-service">
   <div>
-    <button (click)="confirm.open(Type.center_id)">同步中心ID</button>
+    <button (click)="on.hall.open()">配置营业厅</button>
   </div>
   <div>
     <button (click)="on.analysis.open()">配置分析服务器</button>
@@ -14,6 +14,19 @@
   <div>
     <button (click)="on.subtitle()">配置字幕服务</button>
   </div>
+
+  <app-window
+    *ngIf="window.hall.show"
+    [model]="window.hall"
+    [style]="window.hall.style"
+    [title]="window.hall.title"
+  >
+    <howell-settings-service-business-hall
+      [sync]="confirm.yes"
+      (confirm)="confirm.open(Type.business_hall)"
+      (close)="window.hall.show = false"
+    ></howell-settings-service-business-hall>
+  </app-window>
 
   <app-window
     *ngIf="window.subtitle.show"

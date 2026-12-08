@@ -15,7 +15,10 @@ import { VideoNavigation } from './video.component.model';
   providers: [VideoWindow],
 })
 export class VideoComponent implements OnInit {
-  constructor(private store: StoreService, public window: VideoWindow) {}
+  constructor(
+    private store: StoreService,
+    public window: VideoWindow,
+  ) {}
 
   hallId?: string;
 
@@ -33,7 +36,7 @@ export class VideoComponent implements OnInit {
   ScreenMode = ScreenMode;
 
   async ngOnInit() {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     this.hallId = hall.Id;
   }
 
@@ -65,7 +68,7 @@ export class VideoComponent implements OnInit {
   }
   fullScreen() {
     let video = document.querySelector(
-      '.howell-video-player-list'
+      '.howell-video-player-list',
     ) as HTMLDivElement;
     this.launchFullscreen(video);
   }
@@ -83,7 +86,7 @@ export class VideoComponent implements OnInit {
     if (args.begin) {
       this.window.video.begin = new Date(args.begin.getTime());
       this.window.video.begin.setSeconds(
-        this.window.video.begin.getSeconds() - 30
+        this.window.video.begin.getSeconds() - 30,
       );
     }
     if (args.end) {

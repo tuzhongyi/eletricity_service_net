@@ -6,19 +6,20 @@ import { BusinessHallRequestService } from 'src/app/network/request/business-hal
 import { StoreService } from 'src/app/tools/service/store.service';
 
 @Injectable()
-export class RealtimeStatisticPassengerBusiness
-  implements IBusiness<CurrentDayPassengerFlow, CurrentDayPassengerFlow>
-{
+export class RealtimeStatisticPassengerBusiness implements IBusiness<
+  CurrentDayPassengerFlow,
+  CurrentDayPassengerFlow
+> {
   constructor(
     private store: StoreService,
-    private service: BusinessHallRequestService
+    private service: BusinessHallRequestService,
   ) {}
 
   Converter!: IConverter<CurrentDayPassengerFlow, CurrentDayPassengerFlow>;
   loading?: EventEmitter<void> | undefined;
   async load(hallId?: string): Promise<CurrentDayPassengerFlow> {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     return this.getData(hallId);

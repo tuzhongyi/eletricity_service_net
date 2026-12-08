@@ -6,12 +6,12 @@ import { StoreService } from 'src/app/tools/service/store.service';
 export class RecordBusiness {
   constructor(
     private store: StoreService,
-    private service: BusinessHallRequestService
+    private service: BusinessHallRequestService,
   ) {}
 
   async getFloors(hallId?: string) {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     return this.service.floor.array(hallId!);

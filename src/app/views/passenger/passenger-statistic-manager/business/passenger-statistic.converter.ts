@@ -28,6 +28,33 @@ export class PassengerStatisticManagerConverter
       array.push(data);
     }
 
+    if (unit === TimeUnit.Minute) {
+      for (let m = 0; m < 60; m++) {
+        for (let i = 0; i < array.length; i++) {
+          let time = new Date(begin.getTime());
+          time.setMinutes(m, 0, 0);
+          array[i].datas.push({
+            value: 0,
+            time: time,
+            index: m + 1,
+          });
+        }
+      }
+      for (let i = 0; i < source.length; i++) {
+        const item = source[i];
+        const minute = item.BeginTime.getMinutes();
+        if (minute < 0 || minute > 59) continue;
+        array[0].datas[minute].value = item.InNum;
+        if (array[1]) {
+          array[1].datas[minute].value = item.OutNum;
+        }
+        if (array[2]) {
+          array[2].datas[minute].value = item.CustomerNum ?? 0;
+        }
+      }
+      return array;
+    }
+
     let index = 1;
     if (source.length > 0) {
       let first = 0;

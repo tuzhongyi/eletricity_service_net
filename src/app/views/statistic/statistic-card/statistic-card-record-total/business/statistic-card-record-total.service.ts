@@ -4,10 +4,10 @@ import { StoreService } from 'src/app/tools/service/store.service';
 export class StatisticCardRecordTotalService {
   constructor(
     private service: BusinessHallRequestService,
-    private store: StoreService
+    private store: StoreService,
   ) {}
   async load() {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     return this.service.statistic.current(hall.Id);
   }
 }

@@ -15,12 +15,13 @@ import { StoreService } from 'src/app/tools/service/store.service';
 import { PassengerStatisticZoneConverter } from './passenger-statistic-zone.converter';
 
 @Injectable()
-export class PassengerStatisticZoneBusiness
-  implements IBusiness<BusinessHallStatistic[], ITimeDataGroup<number>[]>
-{
+export class PassengerStatisticZoneBusiness implements IBusiness<
+  BusinessHallStatistic[],
+  ITimeDataGroup<number>[]
+> {
   constructor(
     public store: StoreService,
-    private service: BusinessHallRequestService
+    private service: BusinessHallRequestService,
   ) {}
   Converter:
     | IConverter<BusinessHallStatistic[], ITimeDataGroup<number>[]>
@@ -30,10 +31,10 @@ export class PassengerStatisticZoneBusiness
   async load(
     unit: TimeUnit,
     duration: Duration,
-    hallId?: string
+    hallId?: string,
   ): Promise<ITimeDataGroup<number>[]> {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     let data = await this.getData(hallId, unit, duration);
@@ -43,7 +44,7 @@ export class PassengerStatisticZoneBusiness
   async getData(
     hallId: string,
     unit: TimeUnit,
-    duration: Duration
+    duration: Duration,
   ): Promise<BusinessHallStatistic[]> {
     let params = new GetBusinessHallStatisticsParams();
     params.BeginTime = duration.begin;

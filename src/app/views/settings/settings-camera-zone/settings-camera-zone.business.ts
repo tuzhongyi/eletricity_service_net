@@ -10,13 +10,14 @@ import { SettingsCameraZoneConverter } from './settings-camera-zone.converter';
 import { SettingsCameraZoneModel } from './settings-camera-zone.model';
 
 @Injectable()
-export class SettingsCameraZoneBusiness
-  implements IBusiness<Camera, SettingsCameraZoneModel>
-{
+export class SettingsCameraZoneBusiness implements IBusiness<
+  Camera,
+  SettingsCameraZoneModel
+> {
   constructor(
     private store: StoreService,
     public zone: SettingsCameraZoneListBusiness,
-    private service: BusinessHallRequestService
+    private service: BusinessHallRequestService,
   ) {}
   getData(...args: any): Promise<Camera> {
     throw new Error('Method not implemented.');
@@ -34,17 +35,17 @@ export class SettingsCameraZoneBusiness
   }
 
   async picture(cameraId: string, picture: string) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     return this.service.camera.picture.upload(
       hall.Id,
       cameraId,
       picture,
-      false
+      false,
     );
   }
 
   async capturePicture(cameraId: string) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     return await this.service.camera.picture.capture(hall.Id, cameraId);
   }
 }

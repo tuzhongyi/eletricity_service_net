@@ -13,7 +13,10 @@ import { StoreService } from 'src/app/tools/service/store.service';
 export class PassengerStatisticManagerExportBusiness extends ExportBasicBusiness<
   ITimeDataGroup<number>[]
 > {
-  constructor(exports: ExportTool, private store: StoreService) {
+  constructor(
+    exports: ExportTool,
+    private store: StoreService,
+  ) {
     super(exports);
   }
 
@@ -25,16 +28,15 @@ export class PassengerStatisticManagerExportBusiness extends ExportBasicBusiness
     datas: ITimeDataGroup<number>[],
     name: string,
     date: Date,
-    unit: TimeUnit
+    unit: TimeUnit,
   ) {
-    let hall = await this.store.getBusinessHall();
-    let title = `${hall.Name} ${formatDate(
-      date,
-      'yyyy年MM月dd日',
-      'en'
-    )} ${name}`;
+    let hall = await this.store.hall.get();
+    let dateFormat =
+      unit === TimeUnit.Minute ? 'yyyy年MM月dd日 HH时' : 'yyyy年MM月dd日';
+    let title = `${hall.Name} ${formatDate(date, dateFormat, 'en')} ${name}`;
     let headers = ['序号', '日期'];
     switch (unit) {
+      case TimeUnit.Minute:
       case TimeUnit.Hour:
       case TimeUnit.Week:
         headers.push('时间');
@@ -54,7 +56,7 @@ export class PassengerStatisticManagerExportBusiness extends ExportBasicBusiness
       headers,
       datas,
       this.exportConverter,
-      unit
+      unit,
     );
   }
 }

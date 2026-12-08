@@ -111,6 +111,9 @@ export class PassengerStatisticChartComponent implements OnInit, OnChanges {
           case TimeUnit.Hour:
             width = 20;
             break;
+          case TimeUnit.Minute:
+            width = 6;
+            break;
           default:
             break;
         }
@@ -122,7 +125,7 @@ export class PassengerStatisticChartComponent implements OnInit, OnChanges {
               name: data.Name,
               data: data.datas.map((x) => x.value),
               barWidth: `${width}px`,
-              barMinHeight: 5,
+              barMinHeight: this.unit === TimeUnit.Minute ? 0 : 5,
               label: {
                 show: false,
                 position: 'top',

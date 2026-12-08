@@ -9,11 +9,11 @@ export class EmployeesManagerDetailsBusiness {
   constructor(
     private service: BusinessHallRequestService,
     private medium: Medium,
-    private store: StoreService
+    private store: StoreService,
   ) {}
 
   async create(model: EmployeeModel) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     model.HallId = hall.Id;
     return this.service.employee.create(model);
   }

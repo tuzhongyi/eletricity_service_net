@@ -7,15 +7,15 @@ import { EmployeeModel } from 'src/app/views/tables/employees-table/employees-ta
 export class EmployeesManagerIndexBusiness {
   constructor(
     private service: BusinessHallRequestService,
-    private store: StoreService
+    private store: StoreService,
   ) {}
 
   async remove(item: EmployeeModel) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     return this.service.employee.remove(hall.Id, item.Id);
   }
   async sync(deleteNotMatchItems: boolean) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     return this.service.syncFaceSet(hall.Id, deleteNotMatchItems);
   }
 }

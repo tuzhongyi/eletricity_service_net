@@ -9,7 +9,7 @@ export class SettingsSubtitleChannelManagerBusiness {
   constructor(
     subtitling: SubtitlingRequestService,
     businesshall: BusinessHallRequestService,
-    private store: StoreService
+    private store: StoreService,
   ) {
     this.service = { subtitling, businesshall };
   }
@@ -38,10 +38,10 @@ export class SettingsSubtitleChannelManagerBusiness {
 
   camera = {
     picture: async (data: SubtitlingChannel) => {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       let picture = await this.service.businesshall.camera.picture.captureBlob(
         hall.Id,
-        data.Id
+        data.Id,
       );
       console.log(picture);
       return picture;

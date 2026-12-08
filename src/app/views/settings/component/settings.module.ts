@@ -12,6 +12,7 @@ import { SettingsServiceAnalysisServerAudioManagerComponent } from '../settings-
 import { SettingsServiceAnalysisServerAudioTableComponent } from '../settings-service-analysis-server/settings-service-analysis-server-audio/settings-service-analysis-server-audio-table/settings-service-analysis-server-audio-table.component';
 import { SettingsServiceAnalysisServerInfoComponent } from '../settings-service-analysis-server-info/settings-service-analysis-server-info.component';
 import { SettingsServiceAnalysisServerManagerComponent } from '../settings-service-analysis-server/settings-service-analysis-server-manager/settings-service-analysis-server-manager.component';
+import { SettingsServiceBusinessHallComponent } from '../settings-service-business-hall/settings-service-business-hall.component';
 import { SettingsServicePassengerServerComponent } from '../settings-service-passenger-server/settings-service-passenger-server.component';
 import { SettingsServiceSrServerAddressDetailsComponent } from '../settings-service-sr-server/settings-service-sr-server-address/settings-service-sr-server-address-details/settings-service-sr-server-address-details.component';
 import { SettingsServiceSrServerAddressManagerComponent } from '../settings-service-sr-server/settings-service-sr-server-address/settings-service-sr-server-address-manager/settings-service-sr-server-address-manager.component';
@@ -37,6 +38,7 @@ export const SettingComponents = [
   SettingsSubtitleChannelScheduleWeekCopyComponent,
   SettingsServiceSubtitleServerComponent,
   SettingsServicePassengerServerComponent,
+  SettingsServiceBusinessHallComponent,
   SettingsServiceAnalysisServerManagerComponent,
   SettingsServiceAnalysisServerInfoComponent,
   SettingsServiceAnalysisServerAudioDetailsComponent,

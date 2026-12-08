@@ -13,33 +13,18 @@ export class StoreService {
     private service: BusinessHallRequestService,
     config: ConfigRequestService,
   ) {
+    this.hall = new BusinessHallStore(service);
     config.get().then((x) => {
       this.passenger = x.passenger ?? false; // 默认开启客流统计
       this.people = x.people ?? false; // 默认开启人流统计
       this.realtime = x.realtime ?? false; // 默认不开启实时统计
     });
   }
-  private hall?: BusinessHall;
+  hall: BusinessHallStore;
 
   passenger = false;
   people = false;
   realtime = false;
-
-  async getBusinessHall(): Promise<BusinessHall> {
-    if (!this.hall) {
-      let list = await this.service.list().catch(() => {
-        let hall = new BusinessHall();
-        hall.Id = '';
-        hall.Name = '某某AI营业厅';
-        return {
-          Page: new Page(),
-          Data: [hall],
-        };
-      });
-      this.hall = list.Data[0];
-    }
-    return this.hall;
-  }
 
   interval = new EventEmitter();
   private subscription?: Subscription;
@@ -55,7 +40,7 @@ export class StoreService {
   }
 
   clear() {
-    this.hall = undefined;
+    this.hall.clear();
     this.stopInterval();
     this.interval.unsubscribe();
     this.interval = new EventEmitter();
@@ -63,5 +48,35 @@ export class StoreService {
 
   get isFullScreen() {
     return document.fullscreenElement && document.fullscreenElement !== null;
+  }
+}
+
+class BusinessHallStore {
+  constructor(private service: BusinessHallRequestService) {}
+  private hall?: BusinessHall;
+  change = new EventEmitter<BusinessHall>();
+
+  async get() {
+    if (!this.hall) {
+      let list = await this.service.list().catch(() => {
+        let hall = new BusinessHall();
+        hall.Id = '';
+        hall.Name = '某某AI营业厅';
+        return {
+          Page: new Page(),
+          Data: [hall],
+        };
+      });
+      this.hall = list.Data[0];
+    }
+    return this.hall;
+  }
+  set(hall: BusinessHall) {
+    this.hall = hall;
+    this.change.emit(hall);
+  }
+
+  clear() {
+    this.hall = undefined;
   }
 }

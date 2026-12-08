@@ -26,7 +26,7 @@ export class SettingCameraBusiness {
     if (datas.Page.RecordCount == 0 && datas.Page.PageIndex > 1) {
       datas = await this.data.load(index - 1, size, args);
     }
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     let paged = new PagedList<CameraModel>();
     paged.Page = datas.Page;
     paged.Data = datas.Data.map((x) => this.convert(x, hall));
@@ -57,7 +57,7 @@ export class SettingCameraBusiness {
   }
 
   async remove(id: string) {
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     return this.service.camera.delete(hall.Id, id);
   }
   async create(data: Camera) {
@@ -65,21 +65,21 @@ export class SettingCameraBusiness {
     data.CreateTime = new Date();
     data.UpdateTime = new Date();
 
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
 
     return this.service.camera.create(hall.Id, data);
   }
   async update(data: Camera) {
     data.UpdateTime = new Date();
 
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
 
     return this.service.camera.update(hall.Id, data);
   }
 
   data = {
     load: async (index: number, size: number, args: CameraTableArgs) => {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       let params = new GetCamerasParams();
       // list() 打的是 BusinessHalls/Cameras/List（不带 hallId），
       // 不过滤 HallIds 的话会把别的营业厅的摄像机也查出来

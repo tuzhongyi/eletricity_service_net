@@ -11,6 +11,7 @@ export class SettingsServiceWindow {
   passenger = new PassengerServerWindow();
   analysis = new AnalysisServerWindow();
   audio = new AudioSourceWindow();
+  hall = new BusinessHallWindow();
 }
 
 class ConfirmWindow extends WindowViewModel {
@@ -66,6 +67,13 @@ class AudioSourceWindow extends WindowViewModel {
   };
   title = '编辑音频源';
 }
+class BusinessHallWindow extends WindowViewModel {
+  style = {
+    width: '600px',
+    height: '640px',
+  };
+  title = '营业厅';
+}
 
 export enum SettingServiceType {
   sr_server,
@@ -73,4 +81,5 @@ export enum SettingServiceType {
   center_id,
   analysis_server,
   audio_source,
+  business_hall,
 }

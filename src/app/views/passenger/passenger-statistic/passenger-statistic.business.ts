@@ -2,13 +2,9 @@ import { EventEmitter, Injectable } from '@angular/core';
 import { ITimeDataGroup } from 'src/app/components/charts/chart.model';
 import { TimeUnit } from 'src/app/enums/time-unit.enum';
 import { IBusiness } from 'src/app/interfaces/business.interface';
-import {
-  IConverter,
-  IPromiseConverter,
-} from 'src/app/interfaces/converter.interface';
+import { IConverter } from 'src/app/interfaces/converter.interface';
 import { Duration } from 'src/app/models/duration.model';
 import { ItemModel } from 'src/app/models/item.model';
-import { IModel } from 'src/app/models/model.interface';
 import { PassengerFlow } from 'src/app/models/passenger-flow.model';
 import { GetPassengerFlowsParams } from 'src/app/network/request/business-hall/business-hall-request.params';
 import { BusinessHallRequestService } from 'src/app/network/request/business-hall/business-hall-request.service';
@@ -17,12 +13,13 @@ import { StoreService } from 'src/app/tools/service/store.service';
 import { PassengerStatisticConverter } from './passenger-statistic.converter';
 
 @Injectable()
-export class PassengerStatisticBusiness
-  implements IBusiness<PassengerFlow[], ITimeDataGroup<number>[]>
-{
+export class PassengerStatisticBusiness implements IBusiness<
+  PassengerFlow[],
+  ITimeDataGroup<number>[]
+> {
   constructor(
     public store: StoreService,
-    private service: BusinessHallRequestService
+    private service: BusinessHallRequestService,
   ) {}
   Converter: IConverter<PassengerFlow[], ITimeDataGroup<number>[]> =
     new PassengerStatisticConverter();
@@ -30,10 +27,10 @@ export class PassengerStatisticBusiness
   async load(
     unit: TimeUnit,
     duration: Duration,
-    hallId?: string
+    hallId?: string,
   ): Promise<ITimeDataGroup<number>[]> {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     let data = await this.getData(hallId, unit, DurationParams.from(duration));

@@ -8,12 +8,12 @@ import { PassengerHeatmapArgs } from './passenger-heatmap.model';
 export class PassengerHeatmapBusiness {
   constructor(
     private store: StoreService,
-    private service: BusinessHallRequestService
+    private service: BusinessHallRequestService,
   ) {}
 
   async getData(args: PassengerHeatmapArgs) {
     let params = new GetHeatMapParams();
-    let hall = await this.store.getBusinessHall();
+    let hall = await this.store.hall.get();
     params.HallId = hall.Id;
     params.BeginTime = args.duration.begin;
     params.EndTime = args.duration.end;
@@ -25,7 +25,7 @@ export class PassengerHeatmapBusiness {
 
   async getFloors(hallId?: string) {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     return this.service.floor.array(hallId!);

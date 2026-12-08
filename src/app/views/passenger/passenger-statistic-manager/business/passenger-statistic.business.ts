@@ -13,12 +13,13 @@ import { StoreService } from 'src/app/tools/service/store.service';
 import { PassengerStatisticManagerConverter } from './passenger-statistic.converter';
 
 @Injectable()
-export class PassengerStatisticManagerBusiness
-  implements IBusiness<PassengerFlow[], ITimeDataGroup<number>[]>
-{
+export class PassengerStatisticManagerBusiness implements IBusiness<
+  PassengerFlow[],
+  ITimeDataGroup<number>[]
+> {
   constructor(
     public store: StoreService,
-    private service: BusinessHallRequestService
+    private service: BusinessHallRequestService,
   ) {}
   Converter: IConverter<PassengerFlow[], ITimeDataGroup<number>[]> =
     new PassengerStatisticManagerConverter();
@@ -26,10 +27,10 @@ export class PassengerStatisticManagerBusiness
   async load(
     unit: TimeUnit,
     duration: Duration,
-    hallId?: string
+    hallId?: string,
   ): Promise<ITimeDataGroup<number>[]> {
     if (!hallId) {
-      let hall = await this.store.getBusinessHall();
+      let hall = await this.store.hall.get();
       hallId = hall.Id;
     }
     let data = await this.getData(hallId, unit, DurationParams.from(duration));
